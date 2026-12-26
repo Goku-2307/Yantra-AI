@@ -1,0 +1,329 @@
+{
+  "verification": {
+    "fire": [
+      "Report smoke, smell or sparks and the equipment location to the response team; do not approach.",
+      "புகை, வாசனை அல்லது தீப்பொறி மற்றும் இயந்திரத்தின் இடத்தை அவசரக் குழுவிடம் தெரிவிக்கவும்; அருகில் செல்ல வேண்டாம்.",
+      "धुआँ, गंध या चिंगारी और उपकरण का स्थान आपातकालीन दल को बताएँ; पास न जाएँ।"
+    ],
+    "shock": [
+      "Report the electrical hazard and its location; qualified personnel must assess it.",
+      "மின்சார ஆபத்தையும் அதன் இடத்தையும் தெரிவிக்கவும்; தகுதியான நிபுணர்கள் மதிப்பிட வேண்டும்.",
+      "विद्युत खतरे और उसका स्थान बताएँ; योग्य कर्मी ही जाँच करें।"
+    ],
+    "overheat": [
+      "Temperature trend, operating load and cooling history.",
+      "வெப்பநிலைப் போக்கு, இயங்கும் சுமை மற்றும் குளிரூட்டல் வரலாறு.",
+      "तापमान रुझान, संचालन भार और शीतलन का इतिहास।"
+    ],
+    "overload": [
+      "Recorded current, load history and protection events.",
+      "பதிவு செய்யப்பட்ட மின்னோட்டம், சுமை வரலாறு மற்றும் பாதுகாப்பு நிகழ்வுகள்.",
+      "दर्ज करंट, भार का इतिहास और सुरक्षा घटनाएँ।"
+    ],
+    "cooling": [
+      "Cooling-system status and recorded temperature trend.",
+      "குளிரூட்டல் அமைப்பின் நிலை மற்றும் பதிவு செய்யப்பட்ட வெப்பநிலைப் போக்கு.",
+      "शीतलन प्रणाली की स्थिति और दर्ज तापमान रुझान।"
+    ],
+    "vibration": [
+      "Vibration trend, location of the noise and previous inspection records.",
+      "அதிர்வுப் போக்கு, சத்தத்தின் இடம் மற்றும் முந்தைய ஆய்வுப் பதிவுகள்.",
+      "कंपन का रुझान, शोर का स्थान और पिछली जाँच के रिकॉर्ड।"
+    ],
+    "bearing": [
+      "Bearing inspection history, noise location and vibration records.",
+      "தாங்கி ஆய்வு வரலாறு, சத்தத்தின் இடம் மற்றும் அதிர்வுப் பதிவுகள்.",
+      "बेयरिंग जाँच का इतिहास, शोर का स्थान और कंपन रिकॉर्ड।"
+    ],
+    "alignment": [
+      "Mounting/coupling inspection and alignment records.",
+      "பொருத்துதல் / இணைப்பு ஆய்வு மற்றும் சீரமைப்பு பதிவுகள்.",
+      "माउंटिंग/कपलिंग जाँच और अलाइनमेंट के रिकॉर्ड।"
+    ],
+    "startup": [
+      "Startup sequence, drive alarm and load history.",
+      "தொடக்க நிகழ்வு வரிசை, டிரைவ் எச்சரிக்கை மற்றும் சுமை வரலாறு.",
+      "स्टार्टअप क्रम, ड्राइव अलार्म और भार का इतिहास।"
+    ],
+    "trip": [
+      "Exact protection code, time and preceding operating conditions.",
+      "பாதுகாப்பு குறியீடு, நேரம் மற்றும் அதற்கு முந்தைய இயக்க நிலை.",
+      "सटीक सुरक्षा कोड, समय और उससे पहले की संचालन स्थिति।"
+    ],
+    "supply": [
+      "Qualified review of supply/protection records and phase measurements.",
+      "மின்வழங்கல் / பாதுகாப்பு பதிவுகள் மற்றும் பேஸ் அளவீடுகளை நிபுணர் ஆய்வு செய்தல்.",
+      "आपूर्ति/सुरक्षा रिकॉर्ड और फेज माप की योग्य जाँच।"
+    ],
+    "winding": [
+      "Qualified winding/insulation inspection records and protection history.",
+      "நிபுணரின் சுருள் / மின்காப்பு ஆய்வுப் பதிவுகள் மற்றும் பாதுகாப்பு வரலாறு.",
+      "योग्य कर्मियों के वाइंडिंग/इन्सुलेशन जाँच रिकॉर्ड और सुरक्षा इतिहास।"
+    ],
+    "rotor": [
+      "Recorded startup-current waveforms and specialist rotor assessment.",
+      "பதிவு செய்யப்பட்ட தொடக்க மின்னோட்ட அலைவடிவங்கள் மற்றும் நிபுணரின் ரோட்டர் ஆய்வு.",
+      "दर्ज स्टार्टअप करंट वेवफॉर्म और विशेषज्ञ रोटर जाँच।"
+    ],
+    "speed": [
+      "Speed trend, drive status and recorded load changes.",
+      "வேகப் போக்கு, டிரைவ் நிலை மற்றும் பதிவு செய்யப்பட்ட சுமை மாற்றங்கள்.",
+      "गति रुझान, ड्राइव स्थिति और दर्ज भार परिवर्तन।"
+    ],
+    "drive": [
+      "Exact alarm code, drive model and authorized manual excerpt.",
+      "சரியான எச்சரிக்கை குறியீடு, டிரைவ் மாடல் மற்றும் அங்கீகரிக்கப்பட்ட கையேடு பகுதி.",
+      "सटीक अलार्म कोड, ड्राइव मॉडल और अधिकृत मैनुअल अंश।"
+    ],
+    "jam": [
+      "Report the blockage location and preceding load/protection events.",
+      "அடைப்பு உள்ள இடம் மற்றும் முந்தைய சுமை / பாதுகாப்பு நிகழ்வுகளைத் தெரிவிக்கவும்.",
+      "रुकावट का स्थान और पहले की भार/सुरक्षा घटनाएँ बताएँ।"
+    ],
+    "leak": [
+      "Report leak location, substance if known and proximity to electrical equipment.",
+      "கசிவு இடம், தெரிந்தால் பொருள் மற்றும் மின் சாதனத்திற்கு அருகாமை ஆகியவற்றைத் தெரிவிக்கவும்.",
+      "रिसाव का स्थान, ज्ञात पदार्थ और विद्युत उपकरण से निकटता बताएँ।"
+    ]
+  },
+  "actions": {
+    "review": [
+      "Report the observation and ask qualified maintenance staff to review it under site procedures.",
+      "குறிப்பைத் தெரிவித்து, தள நடைமுறைகளின்படி தகுதியான பராமரிப்பு நிபுணரின் ஆய்வைக் கோரவும்.",
+      "अवलोकन बताएँ और साइट प्रक्रिया के अनुसार योग्य रखरखाव कर्मियों से समीक्षा करवाएँ।"
+    ],
+    "emergency": [
+      "Keep clear, notify the site emergency response team and follow site emergency procedures.",
+      "அருகில் செல்லாமல் அவசரக் குழுவிற்கு தெரிவித்து தள அவசர நடைமுறைகளைப் பின்பற்றவும்.",
+      "दूर रहें, साइट आपातकालीन दल को सूचित करें और आपातकालीन प्रक्रिया का पालन करें।"
+    ],
+    "assume": [
+      "Treat the suspected cause as confirmed without evidence.",
+      "ஆதாரம் இல்லாமல் சந்தேகக் காரணத்தை உறுதியாகக் கருதுதல்.",
+      "बिना प्रमाण संदिग्ध कारण को पुष्ट मानना।"
+    ],
+    "ignore": [
+      "Dismiss the report without review.",
+      "ஆய்வு செய்யாமல் குறிப்பைப் புறக்கணித்தல்.",
+      "बिना समीक्षा सूचना को अनदेखा करना।"
+    ]
+  },
+  "cases": [
+    {
+      "id": "heat",
+      "target": "overheat",
+      "title": [
+        "Rising motor temperature",
+        "மோட்டார் வெப்பநிலை அதிகரிப்பு",
+        "बढ़ता मोटर तापमान"
+      ],
+      "situation": [
+        "A motor is getting hot during its normal shift. No confirmed cause is available.",
+        "வழக்கமான பணிநேரத்தில் மோட்டார் சூடாகிறது. காரணம் இன்னும் உறுதியாகவில்லை.",
+        "सामान्य शिफ्ट में मोटर गर्म हो रही है। कारण अभी पुष्ट नहीं है।"
+      ],
+      "choices": {
+        "cause": [
+          "overheat",
+          "vibration",
+          "drive"
+        ],
+        "evidence": [
+          "drive",
+          "overheat",
+          "bearing"
+        ],
+        "action": [
+          "assume",
+          "review",
+          "ignore"
+        ]
+      },
+      "correct": {
+        "cause": "overheat",
+        "evidence": "overheat",
+        "action": "review"
+      }
+    },
+    {
+      "id": "bearing",
+      "target": "bearing",
+      "title": [
+        "Noise near the bearing",
+        "தாங்கிக்கு அருகில் சத்தம்",
+        "बेयरिंग के पास शोर"
+      ],
+      "situation": [
+        "The technician reports bearing noise that has increased compared with the previous shift.",
+        "முந்தைய பணிநேரத்தை விட தாங்கியின் சத்தம் அதிகரித்ததாக தொழில்நுட்ப நிபுணர் தெரிவிக்கிறார்.",
+        "तकनीशियन बताता है कि पिछली शिफ्ट से बेयरिंग का शोर बढ़ गया है।"
+      ],
+      "choices": {
+        "cause": [
+          "drive",
+          "bearing",
+          "cooling"
+        ],
+        "evidence": [
+          "bearing",
+          "supply",
+          "cooling"
+        ],
+        "action": [
+          "review",
+          "ignore",
+          "assume"
+        ]
+      },
+      "correct": {
+        "cause": "bearing",
+        "evidence": "bearing",
+        "action": "review"
+      }
+    },
+    {
+      "id": "trip",
+      "target": "trip",
+      "title": [
+        "Repeated protection trip",
+        "மீண்டும் மீண்டும் பாதுகாப்பு டிரிப்",
+        "बार-बार सुरक्षा ट्रिप"
+      ],
+      "situation": [
+        "A protection relay trips during operation. The exact event code is not recorded yet.",
+        "இயக்கத்தில் பாதுகாப்பு ரிலே டிரிப் ஆகிறது. நிகழ்வு குறியீடு இன்னும் பதிவு செய்யப்படவில்லை.",
+        "संचालन में सुरक्षा रिले ट्रिप होती है। घटना कोड अभी दर्ज नहीं है।"
+      ],
+      "choices": {
+        "cause": [
+          "speed",
+          "leak",
+          "trip"
+        ],
+        "evidence": [
+          "alignment",
+          "cooling",
+          "trip"
+        ],
+        "action": [
+          "ignore",
+          "assume",
+          "review"
+        ]
+      },
+      "correct": {
+        "cause": "trip",
+        "evidence": "trip",
+        "action": "review"
+      }
+    },
+    {
+      "id": "start",
+      "target": "startup",
+      "title": [
+        "Motor fails to start",
+        "மோட்டார் தொடங்கவில்லை",
+        "मोटर चालू नहीं होती"
+      ],
+      "situation": [
+        "A motor will not start. No supply reading or mechanical inspection is available.",
+        "மோட்டார் தொடங்கவில்லை. மின்வழங்கல் அளவீடு அல்லது இயந்திர ஆய்வு கிடைக்கவில்லை.",
+        "मोटर स्टार्ट नहीं हो रही। आपूर्ति का माप या यांत्रिक जाँच उपलब्ध नहीं है।"
+      ],
+      "choices": {
+        "cause": [
+          "startup",
+          "rotor",
+          "overheat"
+        ],
+        "evidence": [
+          "startup",
+          "bearing",
+          "leak"
+        ],
+        "action": [
+          "assume",
+          "review",
+          "ignore"
+        ]
+      },
+      "correct": {
+        "cause": "startup",
+        "evidence": "startup",
+        "action": "review"
+      }
+    },
+    {
+      "id": "drive",
+      "target": "drive",
+      "title": [
+        "Unknown drive alarm",
+        "தெரியாத டிரைவ் எச்சரிக்கை",
+        "अज्ञात ड्राइव अलार्म"
+      ],
+      "situation": [
+        "The display shows a VFD alarm. The motor model and exact code are missing.",
+        "திரையில் VFD எச்சரிக்கை தெரிகிறது. மோட்டார் மாடலும் சரியான குறியீடும் இல்லை.",
+        "डिस्प्ले पर VFD अलार्म दिखता है। मोटर मॉडल और सटीक कोड उपलब्ध नहीं हैं।"
+      ],
+      "choices": {
+        "cause": [
+          "overload",
+          "drive",
+          "bearing"
+        ],
+        "evidence": [
+          "rotor",
+          "drive",
+          "alignment"
+        ],
+        "action": [
+          "review",
+          "assume",
+          "ignore"
+        ]
+      },
+      "correct": {
+        "cause": "drive",
+        "evidence": "drive",
+        "action": "review"
+      }
+    },
+    {
+      "id": "smoke",
+      "target": "fire",
+      "title": [
+        "Smoke reported",
+        "புகை தெரிவிக்கப்பட்டது",
+        "धुएँ की सूचना"
+      ],
+      "situation": [
+        "A person reports smoke and a burning smell near the motor. The cause has not been verified.",
+        "மோட்டாருக்கு அருகில் புகையும் எரியும் வாசனையும் ஒருவர் தெரிவிக்கிறார். காரணம் உறுதிப்படுத்தப்படவில்லை.",
+        "मोटर के पास धुआँ और जलने की गंध की सूचना है। कारण की पुष्टि नहीं हुई है।"
+      ],
+      "choices": {
+        "cause": [
+          "leak",
+          "cooling",
+          "fire"
+        ],
+        "evidence": [
+          "overheat",
+          "fire",
+          "speed"
+        ],
+        "action": [
+          "ignore",
+          "emergency",
+          "assume"
+        ]
+      },
+      "correct": {
+        "cause": "fire",
+        "evidence": "fire",
+        "action": "emergency"
+      }
+    }
+  ]
+}

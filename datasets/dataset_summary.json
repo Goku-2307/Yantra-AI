@@ -1,0 +1,62 @@
+{
+  "collected_on": "2026-12-25",
+  "role": "Offline research and future benchmark data; not a training or real-time sensor feed for this application.",
+  "datasets": [
+    {
+      "filename": "ai4i2020.csv",
+      "title": "AI4I 2020 Predictive Maintenance Dataset",
+      "source": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+      "download": "https://archive.ics.uci.edu/static/public/601/data.csv",
+      "doi": "10.24432/C5HS5C",
+      "license": "CC BY 4.0",
+      "kind": "synthetic tabular predictive maintenance",
+      "rows": 10000,
+      "columns": [
+        "UID",
+        "Product ID",
+        "Type",
+        "Air temperature",
+        "Process temperature",
+        "Rotational speed",
+        "Torque",
+        "Tool wear",
+        "Machine failure",
+        "TWF",
+        "HDF",
+        "PWF",
+        "OSF",
+        "RNF"
+      ],
+      "positive_label_counts": {
+        "Machine failure": 339,
+        "TWF": 46,
+        "HDF": 115,
+        "PWF": 95,
+        "OSF": 98,
+        "RNF": 19
+      },
+      "bytes": 518125,
+      "sha256": "ffc3c28f35b1a1636eacd2bf46aca0ff5e795b4a8eb934309c5819079e9b5a18"
+    },
+    {
+      "filename": "rotor_startup_currents.zip",
+      "title": "Induction motor fault detection dataset - Startup currents for mains powered motors",
+      "authors": "Jerzy Baranowski, Kacper Jarzyna, Michał Rad, Paweł Piątek",
+      "source": "https://zenodo.org/records/17048028",
+      "doi": "10.5281/zenodo.17048028",
+      "license": "CC BY 4.0",
+      "kind": "experimental startup-current waveforms",
+      "conditions": [
+        "healthy",
+        "one broken rotor bar",
+        "two broken rotor bars",
+        "damaged ring"
+      ],
+      "sample_rate_hz": 1150,
+      "csv_dat_files_in_archive": 138,
+      "publisher_md5": "f5d813b322f30cda9a0f7ff51b056411",
+      "bytes": 11286452,
+      "sha256": "bee43489518ab351b4b6eb3a5b4921f653c1f45ac050304e8a6c6c137ada38fd"
+    }
+  ]
+}

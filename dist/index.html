@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Yantra AI multilingual industrial fault diagnosis — simulated data and explainable rules.">
+  <meta name="theme-color" content="#18252c">
+  <title>Yantra AI V5 | Diagnostics &amp; Technician Training</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#overview" class="skip-link" data-i18n="Skip to diagnosis">Skip to diagnosis</a>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Yantra AI">
+      <span class="logo" aria-hidden="true">Y.</span>
+      <span><strong>YANTRA AI</strong><small data-i18n="Diagnostics &amp; training">Diagnostics &amp; training</small></span>
+    </a>
+    <div class="controls">
+      <span class="pill demo"><span class="tag-symbol" aria-hidden="true">◇</span><span data-i18n="SIMULATED DATA">SIMULATED DATA</span></span>
+      <select id="lang" aria-label="Response language" data-aria="Response language">
+        <option value="en-IN">English</option>
+        <option value="ta-IN">தமிழ்</option>
+        <option value="hi-IN">हिन्दी</option>
+      </select>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <nav aria-label="Main navigation" data-aria="Main navigation">
+        <a href="#overview" class="active" aria-current="location"><span class="nav-icon" aria-hidden="true">▦</span><span data-i18n="Diagnostics">Diagnostics</span></a>
+        <a href="#training"><span class="nav-icon" aria-hidden="true">⊞</span><span data-i18n="Technician training">Technician training</span></a>
+        <a href="#validation"><span class="nav-icon" aria-hidden="true">☑</span><span data-i18n="Validation">Validation</span></a>
+        <a href="#telemetry"><span class="nav-icon" aria-hidden="true">⌁</span><span data-i18n="Machine telemetry">Machine telemetry</span></a>
+        <a href="#evidence"><span class="nav-icon" aria-hidden="true">◇</span><span data-i18n="Fault tree">Fault tree</span></a>
+        <a href="#assistant"><span class="nav-icon" aria-hidden="true">▤</span><span data-i18n="Voice &amp; documents">Voice &amp; documents</span></a>
+        <a href="#history"><span class="nav-icon" aria-hidden="true">☷</span><span data-i18n="Diagnosis history">Diagnosis history</span></a>
+      </nav>
+      <div class="sidebottom">
+        <div class="system"><i aria-hidden="true"></i><div><b id="systemMode">Demo mode</b><small id="systemDetail">Simulated sensor feed</small></div></div>
+        <div class="hack">Sarvam Year-End Hackathon<br><strong>Decision support prototype</strong></div>
+      </div>
+    </aside>
+    <main id="main">
+      <section id="overview" class="intro" aria-labelledby="overviewHeading">
+        <div class="overview-heading">
+          <div class="overview-title">
+            <h1 id="overviewHeading" data-i18n="Diagnostic overview">Diagnostic overview</h1>
+            <p id="asset" class="asset-line" aria-live="polite">Loading machine…</p>
+          </div>
+          <div class="voice-dock" id="voiceDock">
+            <button id="record" aria-pressed="false" class="primary voice-primary" data-i18n="Speak your problem" disabled>Speak your problem</button>
+            <p id="voiceFeedback" role="status" aria-live="polite"></p>
+            <nav class="mobile-nav" aria-label="Main navigation" data-aria="Main navigation">
+              <a href="#overview" class="active" aria-current="location"><span class="nav-icon" aria-hidden="true">▦</span><span data-i18n="Diagnosis">Diagnosis</span></a>
+              <a href="#telemetry"><span class="nav-icon" aria-hidden="true">⌁</span><span data-i18n="Sensors">Sensors</span></a>
+              <a href="#assistant"><span class="nav-icon" aria-hidden="true">▤</span><span data-i18n="Manuals">Manuals</span></a>
+              <a href="#training"><span class="nav-icon" aria-hidden="true">⊞</span><span data-i18n="Practice">Practice</span></a>
+            </nav>
+          </div>
+        </div>
+        <div class="notice">
+          <span class="notice-icon" aria-hidden="true">!</span>
+          <div><b data-i18n="Simulated data only. Not certified for real equipment.">Simulated data only. Not certified for real equipment.</b>
+          <span id="apiNotice" aria-live="polite">Checking connection…</span></div>
+        </div>
+        <article id="observationPanel" class="panel observation-panel" aria-labelledby="observationHeading" hidden>
+          <div class="sectionhead"><h2 id="observationHeading" data-i18n="Reported fault assessment">Reported fault assessment</h2><strong id="observationStatus" class="pill" role="status"></strong></div>
+          <p class="subtext" data-i18n="Based on your observation, not on simulated readings.">Based on your observation, not on simulated readings.</p>
+          <div class="observation-quote"><b data-i18n="You reported">You reported</b><p id="reportedText"></p></div>
+          <div id="observationFindings" class="observation-findings"></div>
+          <div id="observationAI" class="observation-ai" hidden><h3 data-i18n="Additional AI interpretation">Additional AI interpretation</h3><p id="observationAIText"></p></div>
+          <p class="safety" data-i18n="No voice assessment certifies equipment as safe.">No voice assessment certifies equipment as safe.</p>
+          <button id="clearObservation" class="secondary" data-i18n="Clear observation">Clear observation</button>
+        </article>
+        <h2 id="simulationHeading" hidden data-i18n="Separate simulated sensor diagnosis">Separate simulated sensor diagnosis</h2>
+        <div class="decision-grid" id="decisionSummary" aria-busy="true">
+          <article class="decision-panel status-panel" id="statusPanel" data-state="Loading">
+            <h2 data-i18n="Machine status">Machine status</h2>
+            <div class="status-line"><span id="statusMark" class="status-mark" aria-hidden="true">…</span><strong id="severity" class="pill" role="status">Loading…</strong></div>
+            <div class="status-stats">
+              <div class="healthring" id="healthring"><div><strong id="alertCount">—</strong><small data-i18n="out of 4 alerts">out of 4 alerts</small></div></div>
+              <span id="healthNote" class="subtext">Checking sensor readings…</span>
+            </div>
+            <div id="alertList" aria-hidden="true"></div>
+          </article>
+          <article class="decision-panel cause-panel">
+            <h2 data-i18n="Likely cause">Likely cause</h2>
+            <div id="topCause" class="cause-name">—</div>
+            <div class="cause-score"><strong id="topScore">—</strong><span id="scoreLabel" data-i18n="Rule match">Rule match</span></div>
+            <p class="subtext" data-i18n="Rule-match scores, not calibrated probabilities.">Rule-match scores, not calibrated probabilities.</p>
+          </article>
+          <article class="decision-panel evidence-summary">
+            <h2 data-i18n="Supporting evidence">Supporting evidence</h2>
+            <div id="summaryEvidence" class="evidence-summary-list"><p data-i18n="Checking sensor readings…">Checking sensor readings…</p></div>
+          </article>
+          <article class="decision-panel next-action">
+            <h2 data-i18n="Recommended action">Recommended action</h2>
+            <p id="nextAction" class="next-copy">—</p>
+            <p class="safety" data-i18n="Follow approved safety procedures.">Follow approved safety procedures.</p>
+          </article>
+        </div>
+        <div class="scenario-bar">
+              <div class="scenario-field">
+                <label for="scenario" data-i18n="Demo scenario">Demo scenario</label>
+                <select id="scenario" disabled><option data-i18n="Loading…">Loading…</option></select>
+              </div>
+              <button class="secondary" id="refresh" data-i18n="Resample" disabled>Resample</button>
+            </div>
+        <div class="sectionhead summary-actions">
+          <a href="#evidence" class="text-action" data-i18n="View all fault candidates">View all fault candidates</a>
+          <button id="runBtn" class="secondary" data-i18n="Run diagnosis" disabled>Run diagnosis</button>
+        </div>
+        <div class="quick-practice"><a href="#training" class="text-action"><span aria-hidden="true">⊞</span><span data-i18n="Practice with a training case">Practice with a training case</span></a><a href="#validation" class="text-action" data-i18n="View validation">View validation</a></div>
+        <div id="voiceProgress" class="voice-progress" aria-live="polite" hidden></div>
+      </section>
+      <section id="training" aria-labelledby="trainingHeading">
+        <div class="sectionhead">
+          <div><h2 id="trainingHeading" data-i18n="Technician training">Technician training</h2><p data-i18n="Practice recognizing symptoms, identifying missing evidence and choosing a safe response.">Practice recognizing symptoms, identifying missing evidence and choosing a safe response.</p></div>
+          <span class="pill" data-i18n="Practice only">Practice only</span>
+        </div>
+        <div class="training-progress panel">
+          <div><b id="trainingProgressText">0 / 6</b><p data-i18n="Cases completed in this session">Cases completed in this session</p></div>
+          <progress id="trainingProgress" value="0" max="6" aria-label="Training progress" data-aria="Training progress"></progress>
+          <button id="trainingReset" disabled class="secondary" data-i18n="Reset practice">Reset practice</button>
+        </div>
+        <div class="training-grid">
+          <div class="panel training-case">
+            <label for="trainingCase" data-i18n="Choose a practice case">Choose a practice case</label>
+            <select id="trainingCase" disabled></select>
+            <div class="training-card"><h3 id="trainingTitle" data-i18n="Loading…">Loading…</h3><p id="trainingSituation"></p></div>
+            <button id="trainingListen" disabled class="secondary" data-i18n="Listen to case">Listen to case</button>
+            <audio id="trainingAudio" controls hidden></audio>
+            <label for="practiceComplaint" data-i18n="Describe the case in your own words">Describe the case in your own words</label>
+            <textarea id="practiceComplaint" disabled rows="3" maxlength="2500" placeholder="Describe what you observe..." data-placeholder="Describe what you observe..."></textarea>
+            <div class="controls wrap"><button id="practiceRecord" disabled class="secondary" data-i18n="Record practice observation" aria-pressed="false">Record practice observation</button><button id="practiceCheck" disabled class="secondary" data-i18n="Check reported symptoms">Check reported symptoms</button></div>
+            <div id="practiceFeedback" class="training-feedback" role="status" aria-live="polite"></div>
+            <p class="safety" data-i18n="Training examples are fictional. A practice score is not a qualification.">Training examples are fictional. A practice score is not a qualification.</p>
+          </div>
+          <div class="panel training-questions">
+            <h3 data-i18n="Make your diagnostic decision">Make your diagnostic decision</h3>
+            <form id="trainingForm"><div id="trainingQuestions"></div><button id="trainingSubmit" disabled class="secondary" type="submit" data-i18n="Check my decisions">Check my decisions</button></form>
+            <div id="trainingFeedback" class="training-feedback" role="status" aria-live="polite"></div>
+            <button id="trainingNext" disabled class="secondary" data-i18n="Next case">Next case</button>
+          </div>
+        </div>
+      </section>
+      <section id="telemetry" aria-labelledby="telemetryHeading">
+        <div class="sectionhead">
+          <div><h2 id="telemetryHeading" data-i18n="Machine telemetry">Machine telemetry</h2><p data-i18n="Adjust the simulated sensor readings to explore a fault.">Adjust the simulated sensor readings to explore a fault.</p></div>
+        </div>
+        <div id="metrics" class="metrics"></div>
+        <div class="charts">
+          <div class="panel chartpanel">
+            <div class="sectionhead">
+              <div><h3 data-i18n="Sensor trend">Sensor trend</h3><p data-i18n="Simulated historical samples · normalized to threshold">Simulated historical samples · normalized to threshold</p></div>
+              <span class="pill" data-i18n="12 samples">12 samples</span>
+            </div>
+            <canvas id="chart" role="img" aria-label="Simulated sensor trend chart" data-aria="Simulated sensor trend chart"></canvas>
+            <div class="legend">
+              <span><i class="temp-line" aria-hidden="true"></i><span data-i18n="Temperature">Temperature</span></span>
+              <span><i class="current-line" aria-hidden="true"></i><span data-i18n="Current">Current</span></span>
+              <span><i class="vibration-line" aria-hidden="true"></i><span data-i18n="Vibration">Vibration</span></span>
+              <span><i class="threshold-line" aria-hidden="true"></i><span data-i18n="Threshold">Threshold</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="evidence" aria-labelledby="evidenceHeading">
+        <div class="sectionhead">
+          <div><h2 id="evidenceHeading" data-i18n="Candidate root causes">Candidate root causes</h2><p data-i18n="Rule-match scores, not calibrated probabilities.">Rule-match scores, not calibrated probabilities.</p></div><span class="pill" id="engine">Local demo engine</span>
+        </div>
+        <div class="diagnostic-grid">
+          <div class="candidates" id="candidates"></div>
+          <div class="panel evidence">
+            <h3 data-i18n="Fault-tree evidence">Fault-tree evidence</h3>
+            <p id="evidenceSubtitle">Select a candidate to inspect its supporting rules.</p>
+            <div id="evidenceRows"></div>
+            <div id="reference" class="reference"></div>
+          </div>
+        </div>
+      </section>
+      <section id="assistant" aria-labelledby="assistantHeading">
+        <div class="sectionhead">
+          <div><h2 id="assistantHeading" data-i18n="Technician copilot">Technician copilot</h2><p data-i18n="Combine observations, manual evidence and rule-based diagnosis.">Combine observations, manual evidence and rule-based diagnosis.</p></div><span class="pill" id="aiBadge">Sarvam · Not connected</span>
+        </div>
+        <div class="diagnostic-grid">
+          <div class="panel">
+            <h3 data-i18n="Observation &amp; documents">Observation &amp; documents</h3>
+            <label for="complaint" data-i18n="Technician observation">Technician observation</label>
+            <textarea id="complaint" rows="3" placeholder="Describe what you observe..." data-placeholder="Describe what you observe..."></textarea>
+            <button id="analyzeObservation" class="secondary" data-i18n="Analyze observation">Analyze observation</button>
+            <div class="controls wrap"><label class="filebtn"><span data-i18n="Upload audio">Upload audio</span><input type="file" id="audioFile" accept="audio/*"></label></div>
+            <p class="muted" id="voiceStatus" role="status">Saaras v4 · short voice clips up to 30 seconds</p>
+            <hr>
+            <label for="manual" data-i18n="Manual excerpt / notes">Manual excerpt / notes</label>
+            <textarea id="manual" rows="4" placeholder="Paste an authorized maintenance manual excerpt or notes." data-placeholder="Paste an authorized maintenance manual excerpt or notes."></textarea>
+            <div class="controls doc-language"><label for="manualLang" data-i18n="Document language">Document language</label><select id="manualLang"><option value="en-IN">English</option><option value="ta-IN">தமிழ்</option><option value="hi-IN">हिन्दी</option></select></div>
+            <div class="controls wrap"><label class="filebtn"><span data-i18n="Upload PDF / image">Upload PDF / image</span><input type="file" id="docFile" accept="application/pdf,image/jpeg,image/png"></label><button class="secondary" id="sampleManual" data-i18n="Use demo guide">Use demo guide</button></div>
+            <p class="muted" data-i18n="Upload documents you are authorized to share with Sarvam. PDF: up to 5 pages, 5 MB.">Upload documents you are authorized to share with Sarvam. PDF: up to 5 pages, 5 MB.</p>
+            <p class="muted" id="docStatus" role="status">Sarvam Vision · Document AI</p>
+          </div>
+          <div class="panel summary">
+            <div class="sectionhead"><h3 data-i18n="Diagnostic report">Diagnostic report</h3><span id="reportSource" class="pill">Rule-based</span></div>
+            <div id="report" class="report" aria-live="polite"></div>
+            <div id="manualCitations" class="manual-citations"></div>
+            <div class="controls wrap"><button class="secondary" id="aiBtn" data-i18n="Explain with Sarvam">Explain with Sarvam</button><button class="secondary" id="speak" data-i18n="Listen">Listen</button><button class="secondary" id="download" data-i18n="Export JSON">Export JSON</button></div>
+            <audio id="audio" controls hidden></audio>
+            <p id="message" class="message-box" role="status"></p>
+          </div>
+        </div>
+      </section>
+      <section id="validation" aria-labelledby="validationHeading">
+        <div class="sectionhead"><div><h2 id="validationHeading" data-i18n="Validation &amp; data sources">Validation &amp; data sources</h2><p data-i18n="Reproducible checks, not field accuracy claims.">Reproducible checks, not field accuracy claims.</p></div></div>
+        <div id="validationResults" class="training-grid"><p data-i18n="Loading…">Loading…</p></div>
+        <div class="panel validation-notes">
+          <h3 data-i18n="External research data">External research data</h3>
+          <p data-i18n="Public datasets are separate from the simulated motor and speech assessment.">Public datasets are separate from the simulated motor and speech assessment.</p>
+          <ul><li><a href="https://doi.org/10.24432/C5HS5C" target="_blank" rel="noopener">UCI AI4I 2020 — 10,000 <span data-i18n="synthetic records">synthetic records</span></a></li><li><a href="https://doi.org/10.5281/zenodo.17048028" target="_blank" rel="noopener">Zenodo — <span data-i18n="experimental startup currents">experimental startup currents</span></a></li></ul>
+          <p class="safety" data-i18n="No real-factory diagnosis accuracy or technician competence has been established.">No real-factory diagnosis accuracy or technician competence has been established.</p>
+        </div>
+        <a class="text-action" href="#history" data-i18n="Diagnosis history">Diagnosis history</a>
+      </section>
+      <section id="history" aria-labelledby="historyHeading">
+        <div class="sectionhead"><div><h2 id="historyHeading" data-i18n="Diagnosis history">Diagnosis history</h2><p data-i18n="Session-only diagnostic snapshots.">Session-only diagnostic snapshots.</p></div><button id="clearHistory" data-i18n="Clear history" class="secondary">Clear history</button></div>
+        <div class="panel tablewrap" tabindex="0" role="region" aria-label="Diagnosis history" data-aria="Diagnosis history">
+          <table><thead><tr><th scope="col" data-i18n="Time">Time</th><th scope="col" data-i18n="Scenario">Scenario</th><th scope="col" data-i18n="Status">Status</th><th scope="col" data-i18n="Top candidate">Top candidate</th><th scope="col" data-i18n="Engine">Engine</th></tr></thead><tbody id="historyRows"></tbody></table>
+        </div>
+      </section>
+      <footer><strong>YANTRA AI</strong> · <span data-i18n="Prototype for decision support only. Never bypass machine safety procedures.">Prototype for decision support only. Never bypass machine safety procedures.</span></footer>
+    </main>
+  </div>
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="training.js" defer></script>
+</body>
+</html>

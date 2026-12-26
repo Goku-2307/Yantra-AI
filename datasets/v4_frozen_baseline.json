@@ -1,0 +1,63 @@
+{
+  "method": "Frozen V4 deterministic matcher, 60 newly authored text cases; no STT/LLM, no simulated sensor scoring, no independent field validation.",
+  "challenge": {
+    "cases": 60,
+    "exact_matches": 52,
+    "exact_misses": 8,
+    "true_positive_labels": 61,
+    "false_positive_labels": 2,
+    "false_negative_labels": 6,
+    "micro_precision": 0.9682539682539683,
+    "micro_recall": 0.9104477611940298,
+    "micro_f1": 0.9384615384615385,
+    "urgent_actual": 9,
+    "urgent_true_positive": 6,
+    "urgent_false_positive": 1,
+    "unknown_actual": 7,
+    "unknown_correct": 7,
+    "by_language": {
+      "en-IN": {
+        "cases": 20,
+        "exact_matches": 16
+      },
+      "ta-IN": {
+        "cases": 20,
+        "exact_matches": 17
+      },
+      "hi-IN": {
+        "cases": 20,
+        "exact_matches": 19
+      }
+    }
+  },
+  "external": {
+    "ai4i": {
+      "records": 10000,
+      "failures": 339,
+      "label_counts": {
+        "Machine failure": 339,
+        "TWF": 46,
+        "HDF": 115,
+        "PWF": 95,
+        "OSF": 98,
+        "RNF": 19
+      },
+      "sha256": "ffc3c28f35b1a1636eacd2bf46aca0ff5e795b4a8eb934309c5819079e9b5a18",
+      "synthetic": true
+    },
+    "rotor": {
+      "recordings": 43,
+      "conditions": 4,
+      "by_condition": {
+        "damaged_1": 10,
+        "damaged_2": 10,
+        "damaged_ring": 13,
+        "healthy": 10
+      },
+      "min_samples_per_recording": 807,
+      "max_samples_per_recording": 4811,
+      "sha256": "bee43489518ab351b4b6eb3a5b4921f653c1f45ac050304e8a6c6c137ada38fd",
+      "zip_crc_passed": true
+    }
+  }
+}

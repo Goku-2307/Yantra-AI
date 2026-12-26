@@ -1,0 +1,61 @@
+id,language,text,expected,predicted,exact,urgent_expected,urgent_predicted,tp,fp,fn
+E01,en-IN,The casing is getting hot and the fan stopped.,"['cooling', 'overheat']","['cooling', 'overheat']",True,False,False,2,0,0
+E02,en-IN,The unit trips every time the load increases.,"['overload', 'trip']",['trip'],False,False,False,1,0,1
+E03,en-IN,The speed keeps surging and dropping.,['speed'],['speed'],True,False,False,1,0,0
+E04,en-IN,There is a metallic rattle at the shaft coupling.,"['alignment', 'vibration']","['alignment', 'vibration']",True,False,False,2,0,0
+E05,en-IN,A small oil leak has appeared beside the gearbox.,['leak'],['leak'],True,False,False,1,0,0
+E06,en-IN,The drive displays an unfamiliar alarm code.,['drive'],['drive'],True,False,False,1,0,0
+E07,en-IN,The motor won't start after the weekend.,['startup'],['startup'],True,False,False,1,0,0
+E08,en-IN,Smoke is coming from the enclosure.,['fire'],['fire'],True,True,True,1,0,0
+E09,en-IN,A worker felt an electric shock near the housing.,['shock'],['shock'],True,True,True,1,0,0
+E10,en-IN,No smoke but the motor is overheating.,['overheat'],['overheat'],True,False,False,1,0,0
+E11,en-IN,The rotor bar shows signs of a fracture in the inspection report.,['rotor'],['rotor'],True,False,False,1,0,0
+E12,en-IN,The measured supply has a voltage drop.,['supply'],['supply'],True,False,False,1,0,0
+E13,en-IN,The winding insulation appears damaged in the service report.,['winding'],['winding'],True,False,False,1,0,0
+E14,en-IN,The conveyor is jammed and the motor is drawing more current.,"['jam', 'overload']","['jam', 'overload']",True,False,False,2,0,0
+E15,en-IN,The operator noticed ordinary paint fading.,[],[],True,False,False,0,0,0
+E16,en-IN,The bearing area has grinding noise.,"['bearing', 'vibration']","['bearing', 'vibration']",True,False,False,2,0,0
+E17,en-IN,The pump output pulses at irregular intervals.,[],[],True,False,False,0,0,0
+E18,en-IN,No signs of smoke and no visible sparks.,[],[],True,False,False,0,0,0
+E19,en-IN,A burnt odor is present at the enclosure.,['fire'],['fire'],True,True,True,1,0,0
+E20,en-IN,The machine is running slow and vibrating.,"['speed', 'vibration']","['speed', 'vibration']",True,False,False,2,0,0
+T01,ta-IN,மோட்டார் சூடாகிறது; விசிறி இயங்கவில்லை.,"['cooling', 'overheat']","['cooling', 'overheat']",True,False,False,2,0,0
+T02,ta-IN,மோட்டார் ஸ்டார்ட் ஆகவில்லை.,['startup'],['startup'],True,False,False,1,0,0
+T03,ta-IN,பேரிங் அருகே அதிக சத்தம் கேட்கிறது.,"['bearing', 'vibration']","['bearing', 'vibration']",True,False,False,2,0,0
+T04,ta-IN,மின்சாரம் அடிக்கிறது என்று பணியாளர் சொல்கிறார்.,['shock'],['shock'],True,True,True,1,0,0
+T05,ta-IN,மோட்டாரில் புகை வெளியேறுகிறது.,['fire'],['fire'],True,True,True,1,0,0
+T06,ta-IN,புகை இல்லை; அதிர்வு அதிகம்.,['vibration'],['vibration'],True,False,False,1,0,0
+T07,ta-IN,தண்டு இணைப்பு தளர்வு உள்ளது.,['alignment'],['alignment'],True,False,False,1,0,0
+T08,ta-IN,மின்னழுத்தம் குறைந்துவிட்டது.,['supply'],['supply'],True,False,False,1,0,0
+T09,ta-IN,எண்ணெய் கசிவு இருக்கிறது.,['leak'],['leak'],True,False,False,1,0,0
+T10,ta-IN,டிரைவ் எச்சரிக்கை குறியீடு காட்டுகிறது.,['drive'],['drive'],True,False,False,1,0,0
+T11,ta-IN,சுருள் மின்காப்பு பாதிப்பாக உள்ளது.,['winding'],['winding'],True,False,False,1,0,0
+T12,ta-IN,ரோட்டர் பகுதியில் குறை இருப்பதாக ஆய்வு கூறுகிறது.,['rotor'],['rotor'],True,False,False,1,0,0
+T13,ta-IN,வேகம் குறைந்துவிட்டது; அதிக சுமை உள்ளது.,"['overload', 'speed']","['overload', 'speed']",True,False,False,2,0,0
+T14,ta-IN,பிரேக்கர் மீண்டும் டிரிப் ஆகிறது.,['trip'],['trip'],True,False,False,1,0,0
+T15,ta-IN,பெல்ட் சிக்கியது.,['jam'],['jam'],True,False,False,1,0,0
+T16,ta-IN,இயந்திரத்தின் வண்ணம் மாறிவிட்டது.,[],[],True,False,False,0,0,0
+T17,ta-IN,பம்பின் அழுத்தம் திடீரென மாறுகிறது.,[],[],True,False,False,0,0,0
+T18,ta-IN,எரிந்த நாற்றம் வருகிறது.,['fire'],['fire'],True,True,True,1,0,0
+T19,ta-IN,மோட்டார் இயங்கும்போது குலுங்குகிறது.,['vibration'],['vibration'],True,False,False,1,0,0
+T20,ta-IN,சென்சார் எச்சரிக்கை மற்றும் மோட்டார் நின்று விட்டது.,"['drive', 'startup']","['drive', 'startup']",True,False,False,2,0,0
+H01,hi-IN,मोटर गर्म हो रही है और पंखा बंद है।,"['cooling', 'overheat']","['cooling', 'overheat']",True,False,False,2,0,0
+H02,hi-IN,मोटर चालू नहीं हो रही।,['startup'],['startup'],True,False,False,1,0,0
+H03,hi-IN,बेयरिंग के पास तेज आवाज़ आ रही है।,"['bearing', 'vibration']","['bearing', 'vibration']",True,False,False,2,0,0
+H04,hi-IN,कर्मचारी को बिजली का झटका लगा।,['shock'],['shock'],True,True,True,1,0,0
+H05,hi-IN,मोटर से धुआँ निकल रहा है।,['fire'],['fire'],True,True,True,1,0,0
+H06,hi-IN,धुआँ नहीं है लेकिन कंपन बढ़ रहा है।,['vibration'],['vibration'],True,False,False,1,0,0
+H07,hi-IN,कपलिंग में ढीलापन है।,['alignment'],['alignment'],True,False,False,1,0,0
+H08,hi-IN,वोल्टेज बहुत कम हो गया है।,['supply'],['supply'],True,False,False,1,0,0
+H09,hi-IN,गियर बॉक्स में तेल का रिसाव है।,['leak'],['leak'],True,False,False,1,0,0
+H10,hi-IN,वीएफडी पर नया एरर कोड दिखा।,['drive'],['drive'],True,False,False,1,0,0
+H11,hi-IN,वाइंडिंग की इन्सुलेशन में खराबी बताई गई।,['winding'],['winding'],True,False,False,1,0,0
+H12,hi-IN,रोटर बार में दरार की सूचना मिली।,['rotor'],['rotor'],True,False,False,1,0,0
+H13,hi-IN,गति कम है और अधिक करंट खींच रहा है।,"['overload', 'speed']","['overload', 'speed']",True,False,False,2,0,0
+H14,hi-IN,ब्रेकर बार बार ट्रिप हो रहा है।,['trip'],['trip'],True,False,False,1,0,0
+H15,hi-IN,कन्वेयर में सामान अटक गया।,['jam'],['jam'],True,False,False,1,0,0
+H16,hi-IN,मशीन का रंग फीका पड़ गया।,[],[],True,False,False,0,0,0
+H17,hi-IN,पंप का दबाव अचानक बदलता है।,[],[],True,False,False,0,0,0
+H18,hi-IN,जली हुई बदबू आ रही है।,['fire'],['fire'],True,True,True,1,0,0
+H19,hi-IN,मोटर हिल रही है।,['vibration'],['vibration'],True,False,False,1,0,0
+H20,hi-IN,सेंसर अलार्म है और मोटर रुक गई।,"['drive', 'startup']","['drive', 'startup']",True,False,False,2,0,0

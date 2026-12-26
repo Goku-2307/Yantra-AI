@@ -1,0 +1,936 @@
+{
+  "metrics": [
+    {
+      "key": "temp",
+      "label": "Motor temperature",
+      "unit": "°C",
+      "limit": 80,
+      "min": 20,
+      "max": 120
+    },
+    {
+      "key": "current",
+      "label": "Motor current",
+      "unit": "A",
+      "limit": 12,
+      "min": 0,
+      "max": 25
+    },
+    {
+      "key": "vibration",
+      "label": "Vibration",
+      "unit": "mm/s",
+      "limit": 4.5,
+      "min": 0,
+      "max": 12
+    },
+    {
+      "key": "rpm",
+      "label": "Motor speed",
+      "unit": "RPM",
+      "limit": 1400,
+      "min": 0,
+      "max": 1800
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "overload",
+      "name": "Motor overload",
+      "asset": "MTR-001 · Assembly line A",
+      "values": {
+        "temp": 92,
+        "current": 18.5,
+        "vibration": 6.2,
+        "rpm": 1280
+      },
+      "complaint": "Motor is overheating and drawing more current than usual.",
+      "expected": "overload",
+      "ta": "மோட்டார் அதிக சுமை",
+      "hi": "मोटर ओवरलोड",
+      "complaint_ta": "மோட்டார் அதிகமாக சூடாகிறது, வழக்கத்தை விட மின்னோட்டம் அதிகமாக உள்ளது.",
+      "complaint_hi": "मोटर अधिक गर्म हो रही है और सामान्य से ज्यादा करंट ले रही है।"
+    },
+    {
+      "id": "bearing",
+      "name": "Bearing degradation",
+      "asset": "MTR-002 · Conveyor line B",
+      "values": {
+        "temp": 78,
+        "current": 11,
+        "vibration": 9.4,
+        "rpm": 1490
+      },
+      "complaint": "The motor is shaking and making unusual noise.",
+      "expected": "bearing",
+      "ta": "தாங்கி தேய்மானம்",
+      "hi": "बेयरिंग में खराबी",
+      "complaint_ta": "மோட்டார் அதிர்கிறது, வழக்கத்திற்கு மாறான சத்தம் வருகிறது.",
+      "complaint_hi": "मोटर हिल रही है और असामान्य आवाज़ आ रही है।"
+    },
+    {
+      "id": "cooling",
+      "name": "Cooling failure",
+      "asset": "MTR-003 · Packaging line C",
+      "values": {
+        "temp": 98,
+        "current": 10.2,
+        "vibration": 2.1,
+        "rpm": 1500
+      },
+      "complaint": "The motor temperature is rising, but current is normal.",
+      "expected": "cooling",
+      "ta": "குளிரூட்டும் கோளாறு",
+      "hi": "कूलिंग में खराबी",
+      "complaint_ta": "மோட்டார் வெப்பநிலை உயர்கிறது, ஆனால் மின்னோட்டம் சாதாரணமாக உள்ளது.",
+      "complaint_hi": "मोटर का तापमान बढ़ रहा है, पर करंट सामान्य है।"
+    },
+    {
+      "id": "healthy",
+      "name": "Normal operation",
+      "asset": "MTR-004 · Assembly line D",
+      "values": {
+        "temp": 62,
+        "current": 8.5,
+        "vibration": 2.2,
+        "rpm": 1500
+      },
+      "complaint": "Motor appears to be operating normally.",
+      "expected": null,
+      "ta": "சாதாரண செயல்பாடு",
+      "hi": "सामान्य संचालन",
+      "complaint_ta": "மோட்டார் சாதாரணமாக இயங்குவதாகத் தெரிகிறது.",
+      "complaint_hi": "मोटर सामान्य रूप से चलती दिख रही है।"
+    }
+  ],
+  "rules": [
+    {
+      "id": "overload",
+      "name": "Mechanical overload",
+      "ta": "இயந்திர அதிக சுமை",
+      "hi": "यांत्रिक ओवरलोड",
+      "checks": [
+        [
+          "current",
+          ">",
+          12,
+          40
+        ],
+        [
+          "temp",
+          ">",
+          80,
+          25
+        ],
+        [
+          "rpm",
+          "<",
+          1400,
+          25
+        ],
+        [
+          "vibration",
+          ">",
+          4.5,
+          10
+        ]
+      ],
+      "required": [
+        [
+          "current",
+          ">",
+          12
+        ],
+        [
+          "rpm",
+          "<",
+          1400
+        ]
+      ],
+      "reference": "Demo maintenance guide §1: high current plus speed loss indicates possible overload.",
+      "action": "Keep the equipment out of service until a qualified technician verifies load and electrical conditions.",
+      "action_ta": "தகுதியான நிபுணர் சுமை மற்றும் மின் நிலைகளைச் சரிபார்க்கும் வரை இயந்திரத்தைப் பயன்படுத்த வேண்டாம்.",
+      "action_hi": "योग्य तकनीशियन द्वारा लोड और विद्युत स्थिति की जाँच होने तक उपकरण को सेवा से बाहर रखें।",
+      "keywords": [
+        "overload",
+        "high current",
+        "speed loss",
+        "excess load",
+        "overcurrent",
+        "அதிக சுமை",
+        "அதிக மின்னோட்டம்",
+        "வேகம் குறை",
+        "ओवरलोड",
+        "अधिक करंट",
+        "अधिक लोड",
+        "गति कम"
+      ]
+    },
+    {
+      "id": "bearing",
+      "name": "Bearing degradation",
+      "ta": "தாங்கி தேய்மானம்",
+      "hi": "बेयरिंग में खराबी",
+      "checks": [
+        [
+          "vibration",
+          ">",
+          4.5,
+          65
+        ],
+        [
+          "temp",
+          ">",
+          70,
+          20
+        ],
+        [
+          "current",
+          "<=",
+          12,
+          15
+        ]
+      ],
+      "required": [
+        [
+          "vibration",
+          ">",
+          4.5
+        ]
+      ],
+      "reference": "Demo maintenance guide §2: sustained high vibration may indicate bearing or alignment problems.",
+      "action": "Request a qualified technician to inspect bearing condition and alignment using approved procedures.",
+      "action_ta": "அங்கீகரிக்கப்பட்ட நடைமுறைகளின்படி தாங்கி நிலை மற்றும் சீரமைப்பை நிபுணர் பரிசோதிக்க வேண்டும்.",
+      "action_hi": "योग्य तकनीशियन से स्वीकृत प्रक्रियाओं के अनुसार बेयरिंग और एलाइनमेंट की जाँच करवाएँ।",
+      "keywords": [
+        "bearing",
+        "vibration",
+        "alignment",
+        "unusual noise",
+        "தாங்கி",
+        "அதிர்வு",
+        "சீரமைப்பு",
+        "बेयरिंग",
+        "कंपन",
+        "एलाइनमेंट"
+      ]
+    },
+    {
+      "id": "cooling",
+      "name": "Cooling system failure",
+      "ta": "குளிரூட்டும் அமைப்பு கோளாறு",
+      "hi": "कूलिंग सिस्टम की खराबी",
+      "checks": [
+        [
+          "temp",
+          ">",
+          80,
+          60
+        ],
+        [
+          "current",
+          "<=",
+          12,
+          25
+        ],
+        [
+          "vibration",
+          "<=",
+          4.5,
+          15
+        ]
+      ],
+      "required": [
+        [
+          "temp",
+          ">",
+          80
+        ]
+      ],
+      "reference": "Demo maintenance guide §3: elevated temperature with normal current may indicate inadequate cooling.",
+      "action": "Request a qualified technician to inspect cooling and ventilation under the site's safety procedures.",
+      "action_ta": "தளப் பாதுகாப்பு நடைமுறைகளின்படி குளிரூட்டல் மற்றும் காற்றோட்டத்தை நிபுணர் பரிசோதிக்க வேண்டும்.",
+      "action_hi": "योग्य तकनीशियन से साइट सुरक्षा प्रक्रियाओं के अनुसार कूलिंग और वेंटिलेशन की जाँच करवाएँ।",
+      "keywords": [
+        "cooling",
+        "ventilation",
+        "overheat",
+        "elevated temperature",
+        "குளிரூட்ட",
+        "காற்றோட்ட",
+        "வெப்பநிலை உயர",
+        "कूलिंग",
+        "वेंटिलेशन",
+        "तापमान बढ़"
+      ]
+    }
+  ],
+  "observation_catalog": [
+    {
+      "id": "fire",
+      "name": [
+        "Smoke, burning smell or fire",
+        "புகை, எரியும் வாசனை அல்லது தீ",
+        "धुआँ, जलने की गंध या आग"
+      ],
+      "terms": [
+        "smoke",
+        "smoking",
+        "burning smell",
+        "burnt smell",
+        "spark",
+        "sparks",
+        "fire",
+        "flame",
+        "arcing",
+        "புகை",
+        "எரியும் வாசனை",
+        "கருகிய வாசனை",
+        "தீப்பொறி",
+        "தீ பிடித்தது",
+        "धुआं",
+        "धुआँ",
+        "जलने की गंध",
+        "चिंगारी",
+        "आग",
+        "स्पार्क",
+        "burnt odor",
+        "burnt odour",
+        "burning odor",
+        "burning odour",
+        "scorched smell",
+        "smell of burning",
+        "எரிந்த நாற்றம்",
+        "கருகிய நாற்றம்",
+        "எரிந்த வாசனை",
+        "ஜ்வாலை",
+        "जली हुई बदबू",
+        "जलने की बदबू",
+        "जली गंध",
+        "धुआँ उठ"
+      ],
+      "causes": [
+        "Possible overheating, insulation damage or electrical arcing; the cause is not established.",
+        "அதிக வெப்பம், மின்காப்பு சேதம் அல்லது மின்தீப்பொறி காரணமாக இருக்கலாம்; உறுதி செய்யப்படவில்லை.",
+        "अत्यधिक गर्मी, इन्सुलेशन क्षति या आर्किंग संभव है; कारण पुष्ट नहीं है।"
+      ],
+      "action": [
+        "Keep clear, alert the supervisor or emergency response team, and follow site emergency and hazardous-energy procedures. Do not touch or restart the equipment.",
+        "இயந்திரத்திலிருந்து விலகி, மேற்பார்வையாளர் அல்லது அவசரக் குழுவுக்குத் தெரிவிக்கவும். தளத்தின் பாதுகாப்பு நடைமுறைகளைப் பின்பற்றவும்; தொடவோ மீண்டும் இயக்கவோ வேண்டாம்.",
+        "दूरी बनाए रखें, पर्यवेक्षक या आपातकालीन दल को सूचित करें और साइट की आपात व ऊर्जा-सुरक्षा प्रक्रियाएँ अपनाएँ। उपकरण को छुएँ या फिर चालू न करें।"
+      ],
+      "urgent": true
+    },
+    {
+      "id": "shock",
+      "name": [
+        "Electrical shock or exposed wiring",
+        "மின்சாரம் தாக்குதல் அல்லது வெளிப்பட்ட கம்பி",
+        "बिजली का झटका या खुला तार"
+      ],
+      "terms": [
+        "electric shock",
+        "electrical shock",
+        "shocked",
+        "electrocution",
+        "exposed wire",
+        "live wire",
+        "மின்சாரம் தாக்கு",
+        "மின்சாரம் அடிக்கிறது",
+        "வெளிப்பட்ட கம்பி",
+        "करंट लग",
+        "बिजली का झटका",
+        "खुला तार"
+      ],
+      "causes": [
+        "Possible electrical hazard; equipment insulation and protective earthing require professional assessment.",
+        "மின் ஆபத்து இருக்கலாம்; மின்காப்பு மற்றும் நில இணைப்பை நிபுணர் ஆய்வு செய்ய வேண்டும்.",
+        "विद्युत खतरा संभव है; इन्सुलेशन और अर्थिंग की पेशेवर जाँच आवश्यक है।"
+      ],
+      "action": [
+        "Keep clear, alert the supervisor or emergency response team, and follow site emergency and hazardous-energy procedures. Do not touch or restart the equipment.",
+        "இயந்திரத்திலிருந்து விலகி, மேற்பார்வையாளர் அல்லது அவசரக் குழுவுக்குத் தெரிவிக்கவும். தளத்தின் பாதுகாப்பு நடைமுறைகளைப் பின்பற்றவும்; தொடவோ மீண்டும் இயக்கவோ வேண்டாம்.",
+        "दूरी बनाए रखें, पर्यवेक्षक या आपातकालीन दल को सूचित करें और साइट की आपात व ऊर्जा-सुरक्षा प्रक्रियाएँ अपनाएँ। उपकरण को छुएँ या फिर चालू न करें।"
+      ],
+      "urgent": true
+    },
+    {
+      "id": "overheat",
+      "name": [
+        "Overheating",
+        "அதிக வெப்பம்",
+        "अधिक गर्मी"
+      ],
+      "terms": [
+        "overheat",
+        "overheating",
+        "too hot",
+        "getting hot",
+        "temperature rising",
+        "temperature high",
+        "high temperature",
+        "heat up",
+        "hot motor",
+        "motor hot",
+        "சூடாக",
+        "வெப்பம் அதிக",
+        "வெப்பநிலை உயர",
+        "அதிக வெப்ப",
+        "गरम",
+        "गर्म",
+        "तापमान बढ़",
+        "ओवरहीट"
+      ],
+      "causes": [
+        "Possible overload, inadequate cooling, friction or electrical supply problems.",
+        "அதிக சுமை, குளிரூட்டல் குறைவு, உராய்வு அல்லது மின்வழங்கல் பிரச்சினை இருக்கலாம்.",
+        "ओवरलोड, अपर्याप्त कूलिंग, घर्षण या बिजली आपूर्ति की समस्या संभव है।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess load, ventilation and electrical condition using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி சுமை, காற்றோட்டம் மற்றும் மின் நிலையை தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार लोड, वेंटिलेशन और विद्युत स्थिति की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "overload",
+      "name": [
+        "Overload or excessive current",
+        "அதிக சுமை அல்லது மின்னோட்டம்",
+        "ओवरलोड या अधिक करंट"
+      ],
+      "terms": [
+        "overload",
+        "overloaded",
+        "overcurrent",
+        "high current",
+        "drawing more current",
+        "excess load",
+        "அதிக சுமை",
+        "அதிக மின்னோட்டம்",
+        "ஓவர்லோட்",
+        "ओवरलोड",
+        "अधिक करंट",
+        "ज्यादा करंट",
+        "अधिक लोड"
+      ],
+      "causes": [
+        "Possible excessive mechanical load, binding, or supply issue.",
+        "அதிக இயந்திர சுமை, இயக்கத் தடை அல்லது மின் வழங்கல் பிரச்சினை இருக்கலாம்.",
+        "अत्यधिक यांत्रिक लोड, जाम या विद्युत आपूर्ति समस्या संभव है।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess load and protection history using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி சுமை மற்றும் பாதுகாப்பு பதிவுகளை தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार लोड और सुरक्षा रिकॉर्ड की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "cooling",
+      "name": [
+        "Cooling or ventilation fault",
+        "குளிரூட்டல் அல்லது காற்றோட்டக் கோளாறு",
+        "कूलिंग या वेंटिलेशन दोष"
+      ],
+      "terms": [
+        "cooling fan",
+        "fan not working",
+        "fan stopped",
+        "blocked vent",
+        "ventilation",
+        "airflow",
+        "cooling failure",
+        "குளிரூட்ட",
+        "விசிறி இயங்கவில்லை",
+        "விசிறி நிற்",
+        "காற்றோட்டம்",
+        "कूलिंग",
+        "पंखा बंद",
+        "पंखा नहीं",
+        "वेंटिलेशन"
+      ],
+      "causes": [
+        "Possible restricted airflow or cooling-system malfunction.",
+        "காற்றோட்டத் தடை அல்லது குளிரூட்டும் அமைப்பில் கோளாறு இருக்கலாம்.",
+        "वायु प्रवाह में रुकावट या कूलिंग प्रणाली दोष संभव है।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess the cooling system and temperature history using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி குளிரூட்டும் அமைப்பு மற்றும் வெப்ப பதிவுகளை தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार कूलिंग प्रणाली और तापमान रिकॉर्ड की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "vibration",
+      "name": [
+        "Abnormal vibration or noise",
+        "அசாதாரண அதிர்வு அல்லது சத்தம்",
+        "असामान्य कंपन या आवाज़"
+      ],
+      "terms": [
+        "vibration",
+        "vibrating",
+        "shaking",
+        "unusual noise",
+        "loud noise",
+        "rattling",
+        "grinding",
+        "humming",
+        "squealing",
+        "noise",
+        "அதிர்வு",
+        "அதிர்கிறது",
+        "சத்தம்",
+        "இரைச்சல்",
+        "குலுங்க",
+        "कंपन",
+        "हिल",
+        "आवाज",
+        "आवाज़",
+        "शोर",
+        "घरघर",
+        "rattle",
+        "metallic sound"
+      ],
+      "causes": [
+        "Possible bearing wear, imbalance, misalignment or looseness. Speech alone cannot distinguish them.",
+        "தாங்கி தேய்மானம், சமநிலை அல்லது சீரமைப்புக் குறைவு, தளர்வு இருக்கலாம்; குரல் மட்டும் காரணத்தை உறுதிப்படுத்தாது.",
+        "बेयरिंग घिसाव, असंतुलन, एलाइनमेंट या ढीलापन संभव है; केवल आवाज़ से कारण निश्चित नहीं।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess vibration trends, bearing condition and mounting using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி அதிர்வு பதிவுகள், தாங்கி மற்றும் பொருத்தத்தை தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार कंपन रिकॉर्ड, बेयरिंग और माउंटिंग की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "bearing",
+      "name": [
+        "Bearing or lubrication fault",
+        "தாங்கி அல்லது உராய்வுக் குறைப்பு கோளாறு",
+        "बेयरिंग या स्नेहन दोष"
+      ],
+      "terms": [
+        "bearing",
+        "lubrication",
+        "grease",
+        "lubricant",
+        "bearing noise",
+        "பேரிங்",
+        "தாங்கி",
+        "உராய்வு எண்ணெய்",
+        "கிரீஸ்",
+        "बेयरिंग",
+        "बियरिंग",
+        "ग्रीस",
+        "लुब्रिकेशन",
+        "स्नेहन"
+      ],
+      "causes": [
+        "Possible bearing degradation or inadequate lubrication; inspection is needed.",
+        "தாங்கி தேய்மானம் அல்லது உராய்வுக் குறைப்பு குறைவாக இருக்கலாம்; ஆய்வு தேவை.",
+        "बेयरिंग घिसाव या अपर्याप्त स्नेहन संभव है; जाँच आवश्यक है।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess bearing and lubrication condition using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி தாங்கி மற்றும் உராய்வுக் குறைப்பு நிலையை தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार बेयरिंग और स्नेहन की स्थिति की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "alignment",
+      "name": [
+        "Shaft, coupling or balance fault",
+        "தண்டு, இணைப்பு அல்லது சமநிலைக் கோளாறு",
+        "शाफ्ट, कपलिंग या संतुलन दोष"
+      ],
+      "terms": [
+        "misalignment",
+        "unbalance",
+        "imbalance",
+        "bent shaft",
+        "coupling",
+        "loose mounting",
+        "shaft",
+        "alignment",
+        "தண்டு",
+        "சீரமைப்பு",
+        "இணைப்பு தளர்வு",
+        "சமநிலை குறை",
+        "अलाइनमेंट",
+        "कपलिंग",
+        "शाफ्ट",
+        "असंतुलन",
+        "ढीला माउंट"
+      ],
+      "causes": [
+        "Possible shaft or coupling misalignment, imbalance or mounting looseness.",
+        "தண்டு அல்லது இணைப்பில் சீரமைப்பு குறைவு, சமநிலைக் குறைவு அல்லது தளர்வு இருக்கலாம்.",
+        "शाफ्ट/कपलिंग एलाइनमेंट, असंतुलन या माउंटिंग ढीलापन संभव है।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess shaft, coupling and mounting condition using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி தண்டு, இணைப்பு மற்றும் பொருத்தத்தை தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार शाफ्ट, कपलिंग और माउंटिंग की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "startup",
+      "name": [
+        "Motor fails to start or stalls",
+        "மோட்டார் தொடங்கவில்லை அல்லது நின்றது",
+        "मोटर स्टार्ट नहीं होती या रुकती है"
+      ],
+      "terms": [
+        "not starting",
+        "won't start",
+        "will not start",
+        "does not start",
+        "doesn't start",
+        "cannot start",
+        "not start",
+        "failed to start",
+        "fails to start",
+        "not rotating",
+        "stalled",
+        "stalling",
+        "motor stopped",
+        "motor stops",
+        "not running",
+        "doesn't run",
+        "motor wont start",
+        "தொடங்கவில்லை",
+        "சுழலவில்லை",
+        "மோட்டார் நின்று",
+        "ஸ்டார்ட் ஆகவில்லை",
+        "स्टार्ट नहीं",
+        "चालू नहीं",
+        "चल नहीं",
+        "घूम नहीं",
+        "रुक गई",
+        "रुक गया",
+        "स्टार्ट नहीं हो",
+        "மோட்டார் இயங்கவில்லை",
+        "மோட்டார் வேலை செய்யவில்லை"
+      ],
+      "causes": [
+        "Possible power, starter/drive, mechanical obstruction, winding or rotor issue.",
+        "மின் வழங்கல், தொடக்கி, இயக்கத் தடை, சுருள் அல்லது ரோட்டர் கோளாறு இருக்கலாம்.",
+        "सप्लाई, स्टार्टर/ड्राइव, यांत्रिक रुकावट, वाइंडिंग या रोटर समस्या संभव है।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess the starter/drive alarm history and mechanical load; avoid repeated restart attempts using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி தொடக்கி எச்சரிக்கை பதிவுகள் மற்றும் இயந்திர சுமையை; மீண்டும் மீண்டும் இயக்க வேண்டாம் தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार स्टार्टर/ड्राइव अलार्म रिकॉर्ड और यांत्रिक लोड; बार-बार स्टार्ट न करें की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "trip",
+      "name": [
+        "Repeated trip or protection alarm",
+        "மீண்டும் மீண்டும் டிரிப் அல்லது பாதுகாப்பு எச்சரிக்கை",
+        "बार-बार ट्रिप या सुरक्षा अलार्म"
+      ],
+      "terms": [
+        "tripping",
+        "trips",
+        "trip",
+        "breaker",
+        "fuse",
+        "protection alarm",
+        "overload relay",
+        "டிரிப்",
+        "பிரேக்கர்",
+        "ஃபியூஸ்",
+        "பாதுகாப்பு எச்சரிக்கை",
+        "ट्रिप",
+        "ब्रेकर",
+        "फ्यूज",
+        "फ्यूज़",
+        "प्रोटेक्शन"
+      ],
+      "causes": [
+        "Possible protective response to overload, electrical faults or drive alarms.",
+        "அதிக சுமை, மின் கோளாறு அல்லது டிரைவ் எச்சரிக்கை காரணமாக பாதுகாப்பு செயல்பட்டிருக்கலாம்.",
+        "ओवरलोड, विद्युत दोष या ड्राइव अलार्म के कारण सुरक्षा ट्रिप संभव है।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess the recorded trip code and protection history; do not bypass protection using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி டிரிப் குறியீடு மற்றும் பாதுகாப்பு பதிவுகளை; பாதுகாப்பைத் தவிர்க்க வேண்டாம் தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार ट्रिप कोड और सुरक्षा रिकॉर्ड; सुरक्षा को बायपास न करें की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "supply",
+      "name": [
+        "Phase or voltage supply fault",
+        "மின்கட்டம் அல்லது மின்னழுத்தக் கோளாறு",
+        "फेज़ या वोल्टेज सप्लाई दोष"
+      ],
+      "terms": [
+        "phase loss",
+        "single phasing",
+        "single phase",
+        "phase imbalance",
+        "voltage imbalance",
+        "low voltage",
+        "high voltage",
+        "voltage drop",
+        "power failure",
+        "power supply",
+        "மின்னழுத்தம் குறை",
+        "மின்னழுத்தம் அதிக",
+        "பேஸ்",
+        "மின் தடை",
+        "फेज",
+        "फेज़",
+        "वोल्टेज",
+        "पावर सप्लाई",
+        "बिजली नहीं"
+      ],
+      "causes": [
+        "Possible supply failure, phase imbalance or connection problem.",
+        "மின் வழங்கல் அல்லது மின்கட்டச் சமநிலை, இணைப்புச் சிக்கல் இருக்கலாம்.",
+        "सप्लाई विफलता, फेज़ असंतुलन या कनेक्शन समस्या संभव है।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess the supply and electrical protection records without exposure to live parts using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி மின் வழங்கல் மற்றும் பாதுகாப்பு பதிவுகளை தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार सप्लाई और विद्युत सुरक्षा रिकॉर्ड की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "winding",
+      "name": [
+        "Winding or insulation fault",
+        "சுருள் அல்லது மின்காப்புக் கோளாறு",
+        "वाइंडिंग या इन्सुलेशन दोष"
+      ],
+      "terms": [
+        "winding",
+        "insulation",
+        "short circuit",
+        "shorted",
+        "ground fault",
+        "earth fault",
+        "சுருள்",
+        "மின்காப்பு",
+        "ஷார்ட்",
+        "குறுக்குச்சுற்று",
+        "वाइंडिंग",
+        "इन्सुलेशन",
+        "इंसुलेशन",
+        "शॉर्ट सर्किट",
+        "अर्थ फॉल्ट"
+      ],
+      "causes": [
+        "Possible winding or insulation damage; this cannot be verified from speech.",
+        "சுருள் அல்லது மின்காப்பு சேதம் இருக்கலாம்; குரல் மூலம் உறுதி செய்ய முடியாது.",
+        "वाइंडिंग या इन्सुलेशन क्षति संभव है; केवल कथन से पुष्टि नहीं।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess winding and insulation condition using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி சுருள் மற்றும் மின்காப்பை தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार वाइंडिंग और इन्सुलेशन की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "rotor",
+      "name": [
+        "Rotor or startup current fault",
+        "ரோட்டர் அல்லது தொடக்க மின்னோட்டக் கோளாறு",
+        "रोटर या स्टार्टअप करंट दोष"
+      ],
+      "terms": [
+        "rotor",
+        "rotor bar",
+        "broken bar",
+        "end ring",
+        "startup current",
+        "ரோட்டர்",
+        "தொடக்க மின்னோட்ட",
+        "रोटर",
+        "रोटर बार",
+        "स्टार्टअप करंट"
+      ],
+      "causes": [
+        "Possible rotor defect; startup-current or other specialist measurements would be needed.",
+        "ரோட்டர் கோளாறு இருக்கலாம்; தொடக்க மின்னோட்டம் போன்ற நிபுணர் அளவீடுகள் தேவை.",
+        "रोटर दोष संभव है; स्टार्टअप करंट जैसे विशेषज्ञ माप आवश्यक हैं।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess the rotor and recorded startup current using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி ரோட்டர் மற்றும் தொடக்க மின்னோட்ட பதிவுகளை தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार रोटर और स्टार्टअप करंट रिकॉर्ड की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "speed",
+      "name": [
+        "Speed or torque abnormality",
+        "வேகம் அல்லது முறுக்குவிசைக் கோளாறு",
+        "गति या टॉर्क में असामान्यता"
+      ],
+      "terms": [
+        "low speed",
+        "speed drop",
+        "slow motor",
+        "running slow",
+        "speed loss",
+        "speed fluctuating",
+        "rpm",
+        "torque",
+        "வேகம் குறை",
+        "வேகம் மாற",
+        "முறுக்குவிசை",
+        "स्पीड कम",
+        "गति कम",
+        "गति बदल",
+        "टॉर्क",
+        "speed keeps surging",
+        "speed surging",
+        "speed dropping",
+        "speed varies",
+        "speed instability"
+      ],
+      "causes": [
+        "Possible load, drive control or supply problem.",
+        "சுமை, இயக்கக் கட்டுப்பாடு அல்லது மின் வழங்கல் பிரச்சினை இருக்கலாம்.",
+        "लोड, ड्राइव कंट्रोल या सप्लाई समस्या संभव है।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess speed trends, load and drive records using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி வேக பதிவுகள், சுமை மற்றும் டிரைவ் பதிவுகளை தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार गति रिकॉर्ड, लोड और ड्राइव रिकॉर्ड की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "drive",
+      "name": [
+        "Drive, controller or sensor alarm",
+        "டிரைவ், கட்டுப்படுத்தி அல்லது சென்சார் எச்சரிக்கை",
+        "ड्राइव, कंट्रोलर या सेंसर अलार्म"
+      ],
+      "terms": [
+        "vfd",
+        "inverter",
+        "drive fault",
+        "drive alarm",
+        "controller",
+        "sensor error",
+        "encoder",
+        "plc",
+        "error code",
+        "alarm code",
+        "டிரைவ்",
+        "இன்வெர்ட்டர்",
+        "கட்டுப்படுத்தி",
+        "சென்சார்",
+        "என்கோடர்",
+        "वीएफडी",
+        "इन्वर्टर",
+        "ड्राइव",
+        "कंट्रोलर",
+        "सेंसर",
+        "एरर कोड"
+      ],
+      "causes": [
+        "Possible controller, feedback or protection issue; the specific code is required.",
+        "கட்டுப்படுத்தி, பின்னூட்டம் அல்லது பாதுகாப்பு கோளாறு இருக்கலாம்; குறிப்பிட்ட குறியீடு தேவை.",
+        "कंट्रोलर, फीडबैक या सुरक्षा समस्या संभव है; सही अलार्म कोड चाहिए।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess the exact alarm code and OEM documentation using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி சரியான எச்சரிக்கை குறியீடு மற்றும் உற்பத்தியாளர் கையேட்டை தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार सही अलार्म कोड और निर्माता का मैनुअल की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "jam",
+      "name": [
+        "Mechanical jam or obstruction",
+        "இயந்திர இயக்கத் தடை",
+        "यांत्रिक जाम या रुकावट"
+      ],
+      "terms": [
+        "jam",
+        "jammed",
+        "stuck",
+        "obstruction",
+        "blocked conveyor",
+        "belt slip",
+        "conveyor stuck",
+        "சிக்கியது",
+        "சிக்கி",
+        "தடைப்பட்டுள்ளது",
+        "ஜாம்",
+        "பெல்ட்",
+        "जाम",
+        "फंस",
+        "फँस",
+        "बेल्ट स्लिप",
+        "अटक"
+      ],
+      "causes": [
+        "Possible mechanical blockage or transmission problem.",
+        "இயந்திரத் தடை அல்லது இயக்கப் பரிமாற்றக் கோளாறு இருக்கலாம்.",
+        "यांत्रिक रुकावट या ट्रांसमिशन समस्या संभव है।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess the obstruction and transmission; never clear a jam on energized equipment using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி தடை மற்றும் இயக்கப் பரிமாற்றத்தை; இயங்கும் இயந்திரத்தில் தடையை அகற்ற வேண்டாம் தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार रुकावट और ट्रांसमिशन; ऊर्जावान उपकरण से जाम न हटाएँ की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    },
+    {
+      "id": "leak",
+      "name": [
+        "Liquid leak or ingress",
+        "திரவக் கசிவு அல்லது ஊடுருவல்",
+        "तरल रिसाव या प्रवेश"
+      ],
+      "terms": [
+        "leak",
+        "leaking",
+        "oil leak",
+        "water ingress",
+        "water inside",
+        "moisture",
+        "கசிவு",
+        "எண்ணெய் கச",
+        "தண்ணீர் புக",
+        "ஈரப்பதம்",
+        "रिसाव",
+        "तेल लीक",
+        "पानी अंदर",
+        "पानी घुस",
+        "नमी"
+      ],
+      "causes": [
+        "Possible seal, lubrication or environmental ingress issue.",
+        "சீல், உராய்வுக் குறைப்பு அல்லது சுற்றுச்சூழல் ஊடுருவல் கோளாறு இருக்கலாம்.",
+        "सील, स्नेहन या बाहरी तरल प्रवेश की समस्या संभव है।"
+      ],
+      "action": [
+        "Ask qualified maintenance staff to assess the source of the leak and any electrical exposure using approved isolation and OEM procedures before returning equipment to service.",
+        "அங்கீகரிக்கப்பட்ட பாதுகாப்பு மற்றும் உற்பத்தியாளர் நடைமுறைகளின்படி கசிவு மற்றும் மின் ஆபத்து நிலையை தகுதியான பராமரிப்பு நிபுணரிடம் ஆய்வு செய்யக் கோரவும்.",
+        "स्वीकृत सुरक्षा और निर्माता की प्रक्रियाओं के अनुसार रिसाव के स्रोत और विद्युत जोखिम की जाँच योग्य रखरखाव कर्मियों से करवाएँ।"
+      ],
+      "urgent": false
+    }
+  ]
+}

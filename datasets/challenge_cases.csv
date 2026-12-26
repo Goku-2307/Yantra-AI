@@ -1,0 +1,61 @@
+id,lang,text,expected_categories
+E01,en-IN,The casing is getting hot and the fan stopped.,overheat|cooling
+E02,en-IN,The unit trips every time the load increases.,trip|overload
+E03,en-IN,The speed keeps surging and dropping.,speed
+E04,en-IN,There is a metallic rattle at the shaft coupling.,alignment|vibration
+E05,en-IN,A small oil leak has appeared beside the gearbox.,leak
+E06,en-IN,The drive displays an unfamiliar alarm code.,drive
+E07,en-IN,The motor won't start after the weekend.,startup
+E08,en-IN,Smoke is coming from the enclosure.,fire
+E09,en-IN,A worker felt an electric shock near the housing.,shock
+E10,en-IN,No smoke but the motor is overheating.,overheat
+E11,en-IN,The rotor bar shows signs of a fracture in the inspection report.,rotor
+E12,en-IN,The measured supply has a voltage drop.,supply
+E13,en-IN,The winding insulation appears damaged in the service report.,winding
+E14,en-IN,The conveyor is jammed and the motor is drawing more current.,jam|overload
+E15,en-IN,The operator noticed ordinary paint fading., 
+E16,en-IN,The bearing area has grinding noise.,bearing|vibration
+E17,en-IN,The pump output pulses at irregular intervals.,
+E18,en-IN,No signs of smoke and no visible sparks.,
+E19,en-IN,A burnt odor is present at the enclosure.,fire
+E20,en-IN,The machine is running slow and vibrating.,speed|vibration
+T01,ta-IN,மோட்டார் சூடாகிறது; விசிறி இயங்கவில்லை.,overheat|cooling
+T02,ta-IN,மோட்டார் ஸ்டார்ட் ஆகவில்லை.,startup
+T03,ta-IN,பேரிங் அருகே அதிக சத்தம் கேட்கிறது.,bearing|vibration
+T04,ta-IN,மின்சாரம் அடிக்கிறது என்று பணியாளர் சொல்கிறார்.,shock
+T05,ta-IN,மோட்டாரில் புகை வெளியேறுகிறது.,fire
+T06,ta-IN,புகை இல்லை; அதிர்வு அதிகம்.,vibration
+T07,ta-IN,தண்டு இணைப்பு தளர்வு உள்ளது.,alignment
+T08,ta-IN,மின்னழுத்தம் குறைந்துவிட்டது.,supply
+T09,ta-IN,எண்ணெய் கசிவு இருக்கிறது.,leak
+T10,ta-IN,டிரைவ் எச்சரிக்கை குறியீடு காட்டுகிறது.,drive
+T11,ta-IN,சுருள் மின்காப்பு பாதிப்பாக உள்ளது.,winding
+T12,ta-IN,ரோட்டர் பகுதியில் குறை இருப்பதாக ஆய்வு கூறுகிறது.,rotor
+T13,ta-IN,வேகம் குறைந்துவிட்டது; அதிக சுமை உள்ளது.,speed|overload
+T14,ta-IN,பிரேக்கர் மீண்டும் டிரிப் ஆகிறது.,trip
+T15,ta-IN,பெல்ட் சிக்கியது.,jam
+T16,ta-IN,இயந்திரத்தின் வண்ணம் மாறிவிட்டது.,
+T17,ta-IN,பம்பின் அழுத்தம் திடீரென மாறுகிறது.,
+T18,ta-IN,எரிந்த நாற்றம் வருகிறது.,fire
+T19,ta-IN,மோட்டார் இயங்கும்போது குலுங்குகிறது.,vibration
+T20,ta-IN,சென்சார் எச்சரிக்கை மற்றும் மோட்டார் நின்று விட்டது.,drive|startup
+H01,hi-IN,मोटर गर्म हो रही है और पंखा बंद है।,overheat|cooling
+H02,hi-IN,मोटर चालू नहीं हो रही।,startup
+H03,hi-IN,बेयरिंग के पास तेज आवाज़ आ रही है।,bearing|vibration
+H04,hi-IN,कर्मचारी को बिजली का झटका लगा।,shock
+H05,hi-IN,मोटर से धुआँ निकल रहा है।,fire
+H06,hi-IN,धुआँ नहीं है लेकिन कंपन बढ़ रहा है।,vibration
+H07,hi-IN,कपलिंग में ढीलापन है।,alignment
+H08,hi-IN,वोल्टेज बहुत कम हो गया है।,supply
+H09,hi-IN,गियर बॉक्स में तेल का रिसाव है।,leak
+H10,hi-IN,वीएफडी पर नया एरर कोड दिखा।,drive
+H11,hi-IN,वाइंडिंग की इन्सुलेशन में खराबी बताई गई।,winding
+H12,hi-IN,रोटर बार में दरार की सूचना मिली।,rotor
+H13,hi-IN,गति कम है और अधिक करंट खींच रहा है।,speed|overload
+H14,hi-IN,ब्रेकर बार बार ट्रिप हो रहा है।,trip
+H15,hi-IN,कन्वेयर में सामान अटक गया।,jam
+H16,hi-IN,मशीन का रंग फीका पड़ गया।,
+H17,hi-IN,पंप का दबाव अचानक बदलता है।,
+H18,hi-IN,जली हुई बदबू आ रही है।,fire
+H19,hi-IN,मोटर हिल रही है।,vibration
+H20,hi-IN,सेंसर अलार्म है और मोटर रुक गई।,drive|startup

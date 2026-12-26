@@ -1,0 +1,56 @@
+language,reported_text,expected_category,provenance
+en-IN,Smoke is coming from the motor.,fire,authored synthetic example
+ta-IN,மோட்டாரிலிருந்து புகை வருகிறது.,fire,authored synthetic example
+hi-IN,मोटर से धुआँ निकल रहा है।,fire,authored synthetic example
+en-IN,An operator reported an electric shock from the equipment.,shock,authored synthetic example
+ta-IN,மின்சாரம் தாக்குகிறது என்று பணியாளர் கூறுகிறார்.,shock,authored synthetic example
+hi-IN,उपकरण से बिजली का झटका लगा।,shock,authored synthetic example
+en-IN,The motor is getting hot.,overheat,authored synthetic example
+ta-IN,மோட்டார் மிகவும் சூடாகிறது.,overheat,authored synthetic example
+hi-IN,मोटर बहुत गर्म हो रही है।,overheat,authored synthetic example
+en-IN,The machine has high current under load.,overload,authored synthetic example
+ta-IN,அதிக மின்னோட்டம் உள்ளது.,overload,authored synthetic example
+hi-IN,मोटर ज्यादा करंट ले रही है।,overload,authored synthetic example
+en-IN,The cooling fan stopped.,cooling,authored synthetic example
+ta-IN,விசிறி இயங்கவில்லை.,cooling,authored synthetic example
+hi-IN,कूलिंग का पंखा बंद है।,cooling,authored synthetic example
+en-IN,The motor is vibrating and making unusual noise.,vibration,authored synthetic example
+ta-IN,மோட்டார் அதிர்கிறது மற்றும் சத்தம் வருகிறது.,vibration,authored synthetic example
+hi-IN,मोटर में कंपन और शोर है।,vibration,authored synthetic example
+en-IN,The bearing is making a noise.,bearing,authored synthetic example
+ta-IN,தாங்கி சத்தம் வருகிறது.,bearing,authored synthetic example
+hi-IN,बेयरिंग से आवाज़ आ रही है।,bearing,authored synthetic example
+en-IN,The coupling appears misaligned.,alignment,authored synthetic example
+ta-IN,தண்டு சீரமைப்பு குறைவு உள்ளது.,alignment,authored synthetic example
+hi-IN,कपलिंग का अलाइनमेंट गलत लगता है।,alignment,authored synthetic example
+en-IN,The motor will not start.,startup,authored synthetic example
+ta-IN,மோட்டார் தொடங்கவில்லை.,startup,authored synthetic example
+hi-IN,मोटर स्टार्ट नहीं हो रही है।,startup,authored synthetic example
+en-IN,The circuit breaker keeps tripping.,trip,authored synthetic example
+ta-IN,மோட்டார் டிரிப் ஆகிறது.,trip,authored synthetic example
+hi-IN,ब्रेकर बार-बार ट्रिप कर रहा है।,trip,authored synthetic example
+en-IN,There is a voltage drop.,supply,authored synthetic example
+ta-IN,மின்னழுத்தம் குறைகிறது.,supply,authored synthetic example
+hi-IN,वोल्टेज कम है।,supply,authored synthetic example
+en-IN,We suspect a winding fault.,winding,authored synthetic example
+ta-IN,சுருள் கோளாறு இருக்கலாம்.,winding,authored synthetic example
+hi-IN,वाइंडिंग में दोष लगता है।,winding,authored synthetic example
+en-IN,A rotor bar defect was reported.,rotor,authored synthetic example
+ta-IN,ரோட்டர் கோளாறு இருப்பதாக தெரிகிறது.,rotor,authored synthetic example
+hi-IN,रोटर बार में दोष बताया गया है।,rotor,authored synthetic example
+en-IN,The motor has a speed drop.,speed,authored synthetic example
+ta-IN,மோட்டார் வேகம் குறைகிறது.,speed,authored synthetic example
+hi-IN,मोटर की गति कम हो रही है।,speed,authored synthetic example
+en-IN,The variable speed drive alarm has appeared.,drive,authored synthetic example
+ta-IN,டிரைவ் எச்சரிக்கை வந்தது.,drive,authored synthetic example
+hi-IN,ड्राइव में एरर कोड आया है।,drive,authored synthetic example
+en-IN,The conveyor is jammed.,jam,authored synthetic example
+ta-IN,கன்வேயர் சிக்கியது.,jam,authored synthetic example
+hi-IN,कन्वेयर जाम है।,jam,authored synthetic example
+en-IN,Oil is leaking from the machine.,leak,authored synthetic example
+ta-IN,எண்ணெய் கசிவு உள்ளது.,leak,authored synthetic example
+hi-IN,तेल का रिसाव हो रहा है।,leak,authored synthetic example
+en-IN,The pump discharge pressure pulsates unexpectedly.,unknown,authored synthetic example
+ta-IN,விவரம் தெளிவாக இல்லை.,unknown,authored synthetic example
+hi-IN,समस्या का विवरण स्पष्ट नहीं है।,unknown,authored synthetic example
+en-IN,"No smoke, but the motor is vibrating.",vibration,authored synthetic example

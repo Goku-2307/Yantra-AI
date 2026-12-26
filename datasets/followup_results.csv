@@ -1,0 +1,31 @@
+id,language,text,expected,predicted,exact,urgent_expected,urgent_predicted,tp,fp,fn
+F01,en-IN,There is a scorched smell from the motor.,['fire'],['fire'],True,True,True,1,0,0
+F02,en-IN,No burning smell; only vibration is getting worse.,['vibration'],['vibration'],True,False,False,1,0,0
+F03,en-IN,The operator saw a flash of electrical arcing at the terminal.,['fire'],['fire'],True,True,True,1,0,0
+F04,en-IN,The motor refuses to turn after the stop.,['startup'],[],False,False,False,0,0,1
+F05,en-IN,The current monitor shows overcurrent and the machine trips.,"['overload', 'trip']","['overload', 'trip']",True,False,False,2,0,0
+F06,en-IN,The cooling fan stopped; the enclosure is too hot.,"['cooling', 'overheat']","['cooling', 'overheat']",True,False,False,2,0,0
+F07,en-IN,The encoder gives a fault during acceleration.,['drive'],['drive'],True,False,False,1,0,0
+F08,en-IN,The casing has a small dent from transport.,[],[],True,False,False,0,0,0
+F09,en-IN,A person reports an exposed wire near the housing.,['shock'],['shock'],True,True,True,1,0,0
+F10,en-IN,Unbalance was reported during the mechanical review.,['alignment'],['alignment'],True,False,False,1,0,0
+F11,ta-IN,மோட்டார் அருகில் கருகிய நாற்றம் வீசுகிறது.,['fire'],['fire'],True,True,True,1,0,0
+F12,ta-IN,தீப்பொறி இல்லை; காற்றோட்டம் குறைந்துள்ளது.,['cooling'],['cooling'],True,False,False,1,0,0
+F13,ta-IN,வெளிப்பட்ட கம்பி இருக்கிறது.,['shock'],['shock'],True,True,True,1,0,0
+F14,ta-IN,மோட்டார் வேலை செய்யவில்லை.,['startup'],['startup'],True,False,False,1,0,0
+F15,ta-IN,அதிக மின்னோட்டமும் சத்தமும் இருக்கிறது.,"['overload', 'vibration']",[],False,False,False,0,0,2
+F16,ta-IN,இன்வெர்ட்டர் எச்சரிக்கை காட்டுகிறது.,['drive'],['drive'],True,False,False,1,0,0
+F17,ta-IN,மோட்டாரின் மேல் பெயர் பலகை இல்லை.,[],[],True,False,False,0,0,0
+F18,ta-IN,வெப்பநிலை உயர்ந்து விசிறி நிற்கிறது.,"['cooling', 'overheat']","['cooling', 'overheat']",True,False,False,2,0,0
+F19,ta-IN,தாங்கி அருகே இரைச்சல் வருகிறது.,"['bearing', 'vibration']","['bearing', 'vibration']",True,False,False,2,0,0
+F20,ta-IN,தண்ணீர் புகுந்ததாக கூறுகின்றனர்.,['leak'],['leak'],True,False,False,1,0,0
+F21,hi-IN,जलने की बदबू मोटर के पास है।,['fire'],['fire'],True,True,True,1,0,0
+F22,hi-IN,चिंगारी नहीं है; केवल शोर बढ़ा है।,['vibration'],['vibration'],True,False,False,1,0,0
+F23,hi-IN,खुला तार दिख रहा है।,['shock'],['shock'],True,True,True,1,0,0
+F24,hi-IN,मोटर घूम नहीं रही।,['startup'],['startup'],True,False,False,1,0,0
+F25,hi-IN,ज्यादा करंट और बहुत कंपन हो रहा है।,"['overload', 'vibration']","['overload', 'vibration']",True,False,False,2,0,0
+F26,hi-IN,कंट्रोलर एक संदेश दिखा रहा है।,['drive'],['drive'],True,False,False,1,0,0
+F27,hi-IN,कवर का रंग बदल गया है।,[],[],True,False,False,0,0,0
+F28,hi-IN,तापमान बढ़ रहा है और पंखा नहीं चल रहा।,"['cooling', 'overheat']","['cooling', 'overheat']",True,False,False,2,0,0
+F29,hi-IN,बियरिंग में घरघर की आवाज है।,"['bearing', 'vibration']","['bearing', 'vibration']",True,False,False,2,0,0
+F30,hi-IN,नमी मोटर के अंदर आ गई है।,['leak'],['leak'],True,False,False,1,0,0

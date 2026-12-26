@@ -1,0 +1,31 @@
+id,lang,text,expected_categories
+F01,en-IN,There is a scorched smell from the motor.,fire
+F02,en-IN,No burning smell; only vibration is getting worse.,vibration
+F03,en-IN,The operator saw a flash of electrical arcing at the terminal.,fire
+F04,en-IN,The motor refuses to turn after the stop.,startup
+F05,en-IN,The current monitor shows overcurrent and the machine trips.,overload|trip
+F06,en-IN,The cooling fan stopped; the enclosure is too hot.,cooling|overheat
+F07,en-IN,The encoder gives a fault during acceleration.,drive
+F08,en-IN,The casing has a small dent from transport.,
+F09,en-IN,A person reports an exposed wire near the housing.,shock
+F10,en-IN,Unbalance was reported during the mechanical review.,alignment
+F11,ta-IN,மோட்டார் அருகில் கருகிய நாற்றம் வீசுகிறது.,fire
+F12,ta-IN,தீப்பொறி இல்லை; காற்றோட்டம் குறைந்துள்ளது.,cooling
+F13,ta-IN,வெளிப்பட்ட கம்பி இருக்கிறது.,shock
+F14,ta-IN,மோட்டார் வேலை செய்யவில்லை.,startup
+F15,ta-IN,அதிக மின்னோட்டமும் சத்தமும் இருக்கிறது.,overload|vibration
+F16,ta-IN,இன்வெர்ட்டர் எச்சரிக்கை காட்டுகிறது.,drive
+F17,ta-IN,மோட்டாரின் மேல் பெயர் பலகை இல்லை.,
+F18,ta-IN,வெப்பநிலை உயர்ந்து விசிறி நிற்கிறது.,overheat|cooling
+F19,ta-IN,தாங்கி அருகே இரைச்சல் வருகிறது.,bearing|vibration
+F20,ta-IN,தண்ணீர் புகுந்ததாக கூறுகின்றனர்.,leak
+F21,hi-IN,जलने की बदबू मोटर के पास है।,fire
+F22,hi-IN,चिंगारी नहीं है; केवल शोर बढ़ा है।,vibration
+F23,hi-IN,खुला तार दिख रहा है।,shock
+F24,hi-IN,मोटर घूम नहीं रही।,startup
+F25,hi-IN,ज्यादा करंट और बहुत कंपन हो रहा है।,overload|vibration
+F26,hi-IN,कंट्रोलर एक संदेश दिखा रहा है।,drive
+F27,hi-IN,कवर का रंग बदल गया है।,
+F28,hi-IN,तापमान बढ़ रहा है और पंखा नहीं चल रहा।,overheat|cooling
+F29,hi-IN,बियरिंग में घरघर की आवाज है।,bearing|vibration
+F30,hi-IN,नमी मोटर के अंदर आ गई है।,leak

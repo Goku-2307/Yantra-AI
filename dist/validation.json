@@ -1,0 +1,123 @@
+{
+  "method": "Authored text: 60-case development challenge before and after V5 phrase refinements; 30-case separate follow-up challenge. No STT/LLM, simulated sensor scoring, or independent field validation.",
+  "baseline": {
+    "cases": 60,
+    "exact_matches": 52,
+    "exact_misses": 8,
+    "true_positive_labels": 61,
+    "false_positive_labels": 2,
+    "false_negative_labels": 6,
+    "micro_precision": 0.9682539682539683,
+    "micro_recall": 0.9104477611940298,
+    "micro_f1": 0.9384615384615385,
+    "urgent_actual": 9,
+    "urgent_true_positive": 6,
+    "urgent_false_positive": 1,
+    "unknown_actual": 7,
+    "unknown_correct": 7,
+    "by_language": {
+      "en-IN": {
+        "cases": 20,
+        "exact_matches": 16
+      },
+      "ta-IN": {
+        "cases": 20,
+        "exact_matches": 17
+      },
+      "hi-IN": {
+        "cases": 20,
+        "exact_matches": 19
+      }
+    }
+  },
+  "challenge": {
+    "cases": 60,
+    "exact_matches": 59,
+    "exact_misses": 1,
+    "true_positive_labels": 66,
+    "false_positive_labels": 0,
+    "false_negative_labels": 1,
+    "micro_precision": 1.0,
+    "micro_recall": 0.9850746268656716,
+    "micro_f1": 0.9924812030075187,
+    "urgent_actual": 9,
+    "urgent_true_positive": 9,
+    "urgent_false_positive": 0,
+    "unknown_actual": 7,
+    "unknown_correct": 7,
+    "by_language": {
+      "en-IN": {
+        "cases": 20,
+        "exact_matches": 19
+      },
+      "ta-IN": {
+        "cases": 20,
+        "exact_matches": 20
+      },
+      "hi-IN": {
+        "cases": 20,
+        "exact_matches": 20
+      }
+    }
+  },
+  "followup": {
+    "cases": 30,
+    "exact_matches": 28,
+    "exact_misses": 2,
+    "true_positive_labels": 32,
+    "false_positive_labels": 0,
+    "false_negative_labels": 3,
+    "micro_precision": 1.0,
+    "micro_recall": 0.9142857142857143,
+    "micro_f1": 0.9552238805970149,
+    "urgent_actual": 7,
+    "urgent_true_positive": 7,
+    "urgent_false_positive": 0,
+    "unknown_actual": 3,
+    "unknown_correct": 3,
+    "by_language": {
+      "en-IN": {
+        "cases": 10,
+        "exact_matches": 9
+      },
+      "ta-IN": {
+        "cases": 10,
+        "exact_matches": 9
+      },
+      "hi-IN": {
+        "cases": 10,
+        "exact_matches": 10
+      }
+    }
+  },
+  "external": {
+    "ai4i": {
+      "records": 10000,
+      "failures": 339,
+      "label_counts": {
+        "Machine failure": 339,
+        "TWF": 46,
+        "HDF": 115,
+        "PWF": 95,
+        "OSF": 98,
+        "RNF": 19
+      },
+      "sha256": "ffc3c28f35b1a1636eacd2bf46aca0ff5e795b4a8eb934309c5819079e9b5a18",
+      "synthetic": true
+    },
+    "rotor": {
+      "recordings": 43,
+      "conditions": 4,
+      "by_condition": {
+        "damaged_1": 10,
+        "damaged_2": 10,
+        "damaged_ring": 13,
+        "healthy": 10
+      },
+      "min_samples_per_recording": 807,
+      "max_samples_per_recording": 4811,
+      "sha256": "bee43489518ab351b4b6eb3a5b4921f653c1f45ac050304e8a6c6c137ada38fd",
+      "zip_crc_passed": true
+    }
+  }
+}
